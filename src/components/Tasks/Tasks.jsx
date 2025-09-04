@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { useApp } from '../../context/AppContext';
+import { useAuth } from '../../context/AuthContext';
+import apiService from '../../services/api';
 import { Plus, Filter, Search } from 'lucide-react';
 import TaskCard from './TaskCard';
 import TaskModal from './TaskModal';
@@ -27,23 +29,42 @@ const Tasks = () => {
     setEditingTask(null);
   };
 
-  const handleSaveTask = (taskData) => {
-    if (editingTask) {
-      dispatch({ type: 'UPDATE_TASK', payload: { ...taskData, id: editingTask.id } });
-    } else {
-      dispatch({ type: 'ADD_TASK', payload: taskData });
+  const handleSaveTask = async (taskData) => {
+    try {
+      if (editingTask) {
+        const updatedTask = await apiService.updateTask(editingTask.id, taskData);
+        dispatch({ type: 'UPDATE_TASK', payload: updatedTask });
+      } else {
+        const newTask = await apiService.createTask(taskData);
+        dispatch({ type: 'ADD_TASK', payload: newTask });
+      }
+      handleCloseModal();
+    } catch (error) {
+      console.error('Failed to save task:', error);
+      alert('Failed to save task. Please try again.');
     }
-    handleCloseModal();
   };
 
-  const handleDeleteTask = (taskId) => {
+  const handleDeleteTask = async (taskId) => {
     if (window.confirm('Are you sure you want to delete this task?')) {
-      dispatch({ type: 'DELETE_TASK', payload: taskId });
+      try {
+        await apiService.deleteTask(taskId);
+        dispatch({ type: 'DELETE_TASK', payload: taskId });
+      } catch (error) {
+        console.error('Failed to delete task:', error);
+        alert('Failed to delete task. Please try again.');
+      }
     }
   };
 
-  const handleToggleTask = (taskId) => {
-    dispatch({ type: 'TOGGLE_TASK_STATUS', payload: taskId });
+  const handleToggleTask = async (taskId) => {
+    try {
+      const updatedTask = await apiService.toggleTaskStatus(taskId);
+      dispatch({ type: 'UPDATE_TASK', payload: updatedTask });
+    } catch (error) {
+      console.error('Failed to toggle task status:', error);
+      alert('Failed to update task status. Please try again.');
+    }
   };
 
   // Filter and sort tasks

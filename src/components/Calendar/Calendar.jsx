@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { useApp } from '../../context/AppContext';
+import { useAuth } from '../../context/AuthContext';
+import apiService from '../../services/api';
 import { ChevronLeft, ChevronRight, Plus } from 'lucide-react';
 import TaskModal from '../Tasks/TaskModal';
 
@@ -78,17 +80,24 @@ const Calendar = () => {
     setEditingTask(null);
   };
 
-  const handleSaveTask = (taskData) => {
-    if (editingTask) {
-      dispatch({ type: 'UPDATE_TASK', payload: { ...taskData, id: editingTask.id } });
-    } else {
-      // If adding new task and a date is selected, set the deadline
-      if (selectedDate) {
-        taskData.deadline = selectedDate.toISOString().split('T')[0];
+  const handleSaveTask = async (taskData) => {
+    try {
+      if (editingTask) {
+        const updatedTask = await apiService.updateTask(editingTask.id, taskData);
+        dispatch({ type: 'UPDATE_TASK', payload: updatedTask });
+      } else {
+        // If adding new task and a date is selected, set the deadline
+        if (selectedDate) {
+          taskData.deadline = selectedDate.toISOString().split('T')[0];
+        }
+        const newTask = await apiService.createTask(taskData);
+        dispatch({ type: 'ADD_TASK', payload: newTask });
       }
-      dispatch({ type: 'ADD_TASK', payload: taskData });
+      handleCloseModal();
+    } catch (error) {
+      console.error('Failed to save task:', error);
+      alert('Failed to save task. Please try again.');
     }
-    handleCloseModal();
   };
 
   const getPriorityColor = (priority) => {

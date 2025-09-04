@@ -1,4 +1,5 @@
 import { useApp } from '../../context/AppContext';
+import { useAuth } from '../../context/AuthContext';
 import { 
   LayoutDashboard, 
   CheckSquare, 
@@ -10,6 +11,7 @@ import {
 
 const Sidebar = () => {
   const { currentPage, dispatch } = useApp();
+  const { user, logout } = useAuth();
 
   const menuItems = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -24,8 +26,7 @@ const Sidebar = () => {
   };
 
   const handleLogout = () => {
-    // Placeholder for logout functionality
-    console.log('Logout clicked');
+    logout();
   };
 
   return (
@@ -66,11 +67,17 @@ const Sidebar = () => {
       <div className="p-4 border-t border-gray-200">
         <div className="flex items-center mb-3">
           <div className="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center">
-            <span className="text-primary-600 font-semibold text-sm">JD</span>
+            <span className="text-primary-600 font-semibold text-sm">
+              {user ? user.name.split(' ').map(n => n[0]).join('') : 'U'}
+            </span>
           </div>
           <div className="ml-3">
-            <p className="text-sm font-medium text-gray-900">John Doe</p>
-            <p className="text-xs text-gray-500">john.doe@example.com</p>
+            <p className="text-sm font-medium text-gray-900">
+              {user ? user.name : 'User'}
+            </p>
+            <p className="text-xs text-gray-500">
+              {user ? user.email : 'user@example.com'}
+            </p>
           </div>
         </div>
         <button

@@ -61,9 +61,9 @@ const TaskCard = ({ task, onEdit, onDelete, onToggle }) => {
     return diffDays;
   };
 
-  const completedSubtasks = task.subtasks.filter(subtask => subtask.completed).length;
-  const totalSubtasks = task.subtasks.length;
-  const progressPercentage = totalSubtasks > 0 ? (completedSubtasks / totalSubtasks) * 100 : 0;
+  const completedSubtasks = task.subtasks ? task.subtasks.filter(subtask => subtask.completed).length : 0;
+  const totalSubtasks = task.subtasks ? task.subtasks.length : 0;
+  const progressPercentage = task.progressPercentage || 0;
 
   return (
     <div className={`card hover:shadow-md transition-all duration-200 ${
