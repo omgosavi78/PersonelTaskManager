@@ -29,11 +29,11 @@ public class Task {
     
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private Priority priority;
+    private Priority priority = Priority.MEDIUM;
     
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private Status status;
+    private Status status = Status.PENDING;
     
     @NotNull(message = "Deadline is required")
     @Column(name = "deadline", nullable = false)
@@ -60,11 +60,49 @@ public class Task {
     
     // Enums
     public enum Priority {
-        LOW, MEDIUM, HIGH
+        LOW("low"), MEDIUM("medium"), HIGH("high");
+        
+        private final String value;
+        
+        Priority(String value) {
+            this.value = value;
+        }
+        
+        public String getValue() {
+            return value;
+        }
+        
+        public static Priority fromString(String value) {
+            for (Priority priority : Priority.values()) {
+                if (priority.value.equalsIgnoreCase(value)) {
+                    return priority;
+                }
+            }
+            throw new IllegalArgumentException("Unknown priority: " + value);
+        }
     }
     
     public enum Status {
-        PENDING, IN_PROGRESS, COMPLETED
+        PENDING("pending"), IN_PROGRESS("in-progress"), COMPLETED("completed");
+        
+        private final String value;
+        
+        Status(String value) {
+            this.value = value;
+        }
+        
+        public String getValue() {
+            return value;
+        }
+        
+        public static Status fromString(String value) {
+            for (Status status : Status.values()) {
+                if (status.value.equalsIgnoreCase(value)) {
+                    return status;
+                }
+            }
+            throw new IllegalArgumentException("Unknown status: " + value);
+        }
     }
     
     // Constructors

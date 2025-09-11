@@ -6,12 +6,15 @@ import com.taskmanager.personal.entity.User;
 import com.taskmanager.personal.service.TaskService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/tasks")
@@ -29,21 +32,21 @@ public class TaskController {
     
     @GetMapping("/status/{status}")
     public ResponseEntity<List<TaskDto>> getTasksByStatus(@AuthenticationPrincipal User user, 
-                                                          @PathVariable Task.Status status) {
+                                                          @PathVariable String status) {
         List<TaskDto> tasks = taskService.getTasksByUserAndStatus(user, status);
         return ResponseEntity.ok(tasks);
     }
     
     @GetMapping("/priority/{priority}")
     public ResponseEntity<List<TaskDto>> getTasksByPriority(@AuthenticationPrincipal User user, 
-                                                            @PathVariable Task.Priority priority) {
+                                                            @PathVariable String priority) {
         List<TaskDto> tasks = taskService.getTasksByUserAndPriority(user, priority);
         return ResponseEntity.ok(tasks);
     }
     
     @GetMapping("/deadline/{date}")
     public ResponseEntity<List<TaskDto>> getTasksByDeadline(@AuthenticationPrincipal User user, 
-                                                            @PathVariable LocalDate date) {
+                                                            @PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
         List<TaskDto> tasks = taskService.getTasksByUserAndDeadline(user, date);
         return ResponseEntity.ok(tasks);
     }
@@ -64,7 +67,7 @@ public class TaskController {
     public ResponseEntity<TaskDto> createTask(@Valid @RequestBody TaskDto taskDto, 
                                              @AuthenticationPrincipal User user) {
         TaskDto createdTask = taskService.createTask(taskDto, user);
-        return ResponseEntity.ok(createdTask);
+        return ResponseEntity.status(HttpStatus.CREATED).body(createdTask);
     }
     
     @PutMapping("/{id}")
@@ -79,7 +82,7 @@ public class TaskController {
     public ResponseEntity<Void> deleteTask(@PathVariable Long id, 
                                           @AuthenticationPrincipal User user) {
         taskService.deleteTask(id, user);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.noContent().build();
     }
     
     @PatchMapping("/{id}/toggle")
@@ -90,34 +93,29 @@ public class TaskController {
     }
     
     @GetMapping("/stats")
-    public ResponseEntity<TaskStats> getTaskStats(@AuthenticationPrincipal User user) {
-        long totalTasks = taskService.getTaskCountByUser(user);
-        long pendingTasks = taskService.getTaskCountByUserAndStatus(user, Task.Status.PENDING);
-        long inProgressTasks = taskService.getTaskCountByUserAndStatus(user, Task.Status.IN_PROGRESS);
-        long completedTasks = taskService.getTaskCountByUserAndStatus(user, Task.Status.COMPLETED);
-        
-        TaskStats stats = new TaskStats(totalTasks, pendingTasks, inProgressTasks, completedTasks);
+    public ResponseEntity<Map<String, Object>> getTaskStats(@AuthenticationPrincipal User user) {
+        Map<String, Object> stats = taskService.getTaskStats(user);
         return ResponseEntity.ok(stats);
     }
-    
-    // Inner class for task statistics
-    public static class TaskStats {
-        private long totalTasks;
-        private long pendingTasks;
-        private long inProgressTasks;
-        private long completedTasks;
-        
-        public TaskStats(long totalTasks, long pendingTasks, long inProgressTasks, long completedTasks) {
-            this.totalTasks = totalTasks;
-            this.pendingTasks = pendingTasks;
-            this.inProgressTasks = inProgressTasks;
-            this.completedTasks = completedTasks;
-        }
-        
-        // Getters
-        public long getTotalTasks() { return totalTasks; }
-        public long getPendingTasks() { return pendingTasks; }
-        public long getInProgressTasks() { return inProgressTasks; }
-        public long getCompletedTasks() { return completedTasks; }
+
+    // Search tasks by title or description
+    @GetMapping("/search")
+    public ResponseEntity<List<TaskDto>> searchTasks(
+            @RequestParam String query, 
+            @AuthenticationPrincipal User user) {
+        List<TaskDto> tasks = taskService.searchTasks(query, user);
+        return ResponseEntity.ok(tasks);
+    }
+
+    // Get tasks with pagination
+    @GetMapping("/page")
+    public ResponseEntity<Map<String, Object>> getTasksWithPagination(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "deadline") String sortBy,
+            @RequestParam(defaultValue = "asc") String sortDir,
+            @AuthenticationPrincipal User user) {
+        Map<String, Object> result = taskService.getTasksWithPagination(page, size, sortBy, sortDir, user);
+        return ResponseEntity.ok(result);
     }
 }

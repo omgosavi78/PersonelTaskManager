@@ -61,8 +61,8 @@ const TaskCard = ({ task, onEdit, onDelete, onToggle }) => {
     return diffDays;
   };
 
-  const completedSubtasks = task.subtasks ? task.subtasks.filter(subtask => subtask.completed).length : 0;
-  const totalSubtasks = task.subtasks ? task.subtasks.length : 0;
+  const completedSubtasks = 0;
+  const totalSubtasks = 0;
   const progressPercentage = task.progressPercentage || 0;
 
   return (
@@ -137,9 +137,11 @@ const TaskCard = ({ task, onEdit, onDelete, onToggle }) => {
             style={{ width: `${progressPercentage}%` }}
           ></div>
         </div>
-        <p className="text-xs text-gray-500 mt-1">
-          {completedSubtasks} of {totalSubtasks} subtasks completed
-        </p>
+        {false && (
+          <p className="text-xs text-gray-500 mt-1">
+            {completedSubtasks} of {totalSubtasks} subtasks completed
+          </p>
+        )}
       </div>
 
       {/* Deadline */}

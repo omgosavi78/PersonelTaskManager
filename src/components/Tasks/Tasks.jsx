@@ -110,8 +110,8 @@ const Tasks = () => {
       {/* Header with Controls */}
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between space-y-4 lg:space-y-0">
         <div>
-          <h2 className="text-2xl font-bold text-gray-900">Tasks</h2>
-          <p className="text-gray-600">Manage and track your tasks</p>
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">Tasks</h2>
+          <p className="text-gray-600 dark:text-gray-400">Manage and track your tasks</p>
         </div>
         
         <button
@@ -133,7 +133,7 @@ const Tasks = () => {
             placeholder="Search tasks..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="pl-10 pr-4 py-2 w-full border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+            className="pl-10 pr-4 py-2 w-full border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-colors"
           />
         </div>
 
@@ -143,7 +143,7 @@ const Tasks = () => {
           <select
             value={filter}
             onChange={(e) => setFilter(e.target.value)}
-            className="px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+            className="px-3 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-colors"
           >
             {filterOptions.map(option => (
               <option key={option.value} value={option.value}>
@@ -159,7 +159,7 @@ const Tasks = () => {
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
-            className="px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+            className="px-3 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-colors"
           >
             {sortOptions.map(option => (
               <option key={option.value} value={option.value}>
@@ -172,24 +172,24 @@ const Tasks = () => {
 
       {/* Task Stats */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div className="bg-white p-4 rounded-lg border border-gray-200">
-          <p className="text-sm text-gray-600">Total Tasks</p>
-          <p className="text-2xl font-bold text-gray-900">{tasks.length}</p>
+        <div className="bg-white dark:bg-gray-800 p-4 rounded-lg border border-gray-200 dark:border-gray-700 transition-colors">
+          <p className="text-sm text-gray-600 dark:text-gray-400">Total Tasks</p>
+          <p className="text-2xl font-bold text-gray-900 dark:text-gray-100">{tasks.length}</p>
         </div>
-        <div className="bg-white p-4 rounded-lg border border-gray-200">
-          <p className="text-sm text-gray-600">Pending</p>
+        <div className="bg-white dark:bg-gray-800 p-4 rounded-lg border border-gray-200 dark:border-gray-700 transition-colors">
+          <p className="text-sm text-gray-600 dark:text-gray-400">Pending</p>
           <p className="text-2xl font-bold text-yellow-600">
             {tasks.filter(t => t.status === 'pending').length}
           </p>
         </div>
-        <div className="bg-white p-4 rounded-lg border border-gray-200">
-          <p className="text-sm text-gray-600">In Progress</p>
+        <div className="bg-white dark:bg-gray-800 p-4 rounded-lg border border-gray-200 dark:border-gray-700 transition-colors">
+          <p className="text-sm text-gray-600 dark:text-gray-400">In Progress</p>
           <p className="text-2xl font-bold text-blue-600">
             {tasks.filter(t => t.status === 'in-progress').length}
           </p>
         </div>
-        <div className="bg-white p-4 rounded-lg border border-gray-200">
-          <p className="text-sm text-gray-600">Completed</p>
+        <div className="bg-white dark:bg-gray-800 p-4 rounded-lg border border-gray-200 dark:border-gray-700 transition-colors">
+          <p className="text-sm text-gray-600 dark:text-gray-400">Completed</p>
           <p className="text-2xl font-bold text-green-600">
             {tasks.filter(t => t.status === 'completed').length}
           </p>

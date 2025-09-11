@@ -7,6 +7,7 @@ const AppContext = createContext();
 const initialState = {
   currentPage: 'dashboard',
   tasks: [],
+  theme: (typeof window !== 'undefined' && localStorage.getItem('ptm-theme')) || 'light',
   analytics: {
     dailyCompleted: [
       { date: '2024-01-10', completed: 3 },
@@ -32,6 +33,8 @@ const appReducer = (state, action) => {
   switch (action.type) {
     case 'SET_CURRENT_PAGE':
       return { ...state, currentPage: action.payload };
+    case 'SET_THEME':
+      return { ...state, theme: action.payload };
     
     case 'SET_TASKS':
       return {
@@ -97,9 +100,31 @@ export const AppProvider = ({ children }) => {
     loadTasks();
   }, []);
 
+  // Apply theme class to html element
+  useEffect(() => {
+    const root = document.documentElement;
+    if (state.theme === 'dark') {
+      root.classList.add('dark');
+      root.style.setProperty('--bg', '#111827');
+      root.style.setProperty('--card', '#1f2937');
+      root.style.setProperty('--text', '#f9fafb');
+    } else {
+      root.classList.remove('dark');
+      root.style.setProperty('--bg', '#f9fafb');
+      root.style.setProperty('--card', '#ffffff');
+      root.style.setProperty('--text', '#111827');
+    }
+    localStorage.setItem('ptm-theme', state.theme);
+  }, [state.theme]);
+
+  const toggleTheme = () => {
+    dispatch({ type: 'SET_THEME', payload: state.theme === 'dark' ? 'light' : 'dark' });
+  };
+
   const value = {
     ...state,
-    dispatch
+    dispatch,
+    toggleTheme
   };
 
   return (

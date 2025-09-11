@@ -3,7 +3,7 @@ import { useAuth } from '../../context/AuthContext';
 import { Eye, EyeOff, Mail, Lock, ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
-const Login = ({ onSwitchToSignup }) => {
+const Login = ({ onSwitchToSignup, onSwitchToReset }) => {
   const { login, isLoading, error, successMessage, clearMessages } = useAuth();
   const [formData, setFormData] = useState({
     email: '',
@@ -71,6 +71,17 @@ const Login = ({ onSwitchToSignup }) => {
       <div className="max-w-md w-full space-y-8">
         {/* Header */}
         <div className="text-center">
+          {/* Back to Signup Button */}
+          <div className="flex justify-start mb-4">
+            <button
+              onClick={onSwitchToSignup}
+              className="flex items-center text-gray-600 hover:text-gray-800 transition-colors duration-200"
+            >
+              <ArrowLeft className="h-4 w-4 mr-1" />
+              Create Account
+            </button>
+          </div>
+          
           <div className="mx-auto h-12 w-12 bg-primary-600 rounded-full flex items-center justify-center">
             <Lock className="h-6 w-6 text-white" />
           </div>
@@ -152,6 +163,18 @@ const Login = ({ onSwitchToSignup }) => {
               )}
             </div>
 
+            {/* Forgot Password Link */}
+            <div className="flex items-center justify-end">
+              <div className="text-sm">
+                <button
+                  type="button"
+                  onClick={onSwitchToReset}
+                  className="font-medium text-primary-600 hover:text-primary-500"
+                >
+                  Forgot your password?
+                </button>
+              </div>
+            </div>
 
             {/* Submit Button */}
             <div>

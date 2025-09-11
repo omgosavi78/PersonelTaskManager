@@ -2,6 +2,8 @@ package com.taskmanager.personal.repository;
 
 import com.taskmanager.personal.entity.Task;
 import com.taskmanager.personal.entity.User;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -31,4 +33,18 @@ public interface TaskRepository extends JpaRepository<Task, Long> {
     long countByUserAndStatus(User user, Task.Status status);
     
     long countByUser(User user);
+
+    // Priority count methods
+    long countByUserAndPriority(User user, Task.Priority priority);
+
+    // Overdue count method
+    @Query("SELECT COUNT(t) FROM Task t WHERE t.user = :user AND t.deadline < :date AND t.status != 'COMPLETED'")
+    long countOverdueTasksByUser(@Param("user") User user, @Param("date") LocalDate date);
+
+    // Search method
+    @Query("SELECT t FROM Task t WHERE t.user = :user AND (LOWER(t.title) LIKE LOWER(CONCAT('%', :query, '%')) OR LOWER(t.description) LIKE LOWER(CONCAT('%', :query, '%'))) ORDER BY t.createdAt DESC")
+    List<Task> findByUserAndTitleContainingIgnoreCaseOrDescriptionContainingIgnoreCase(@Param("user") User user, @Param("query") String query, @Param("query") String query2);
+
+    // Pagination method
+    Page<Task> findByUser(User user, Pageable pageable);
 }

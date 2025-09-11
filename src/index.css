@@ -4,7 +4,7 @@
 
 @layer base {
   body {
-    @apply bg-gray-50 text-gray-900 font-sans;
+    @apply bg-[color:var(--bg)] text-[color:var(--text)] font-sans transition-colors duration-300;
   }
   
   html {
@@ -22,7 +22,7 @@
   }
   
   .btn-secondary {
-    @apply bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-2 px-4 rounded-lg transition-colors duration-200;
+    @apply bg-secondary-100 hover:bg-secondary-200 text-secondary-900 dark:bg-secondary-700 dark:hover:bg-secondary-600 dark:text-secondary-100 font-medium py-2 px-4 rounded-lg transition-colors duration-200;
   }
   
   .btn-danger {
@@ -30,11 +30,11 @@
   }
   
   .card {
-    @apply bg-white rounded-lg shadow-sm border border-gray-200 p-6;
+    @apply bg-[color:var(--card)] rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6 transition-colors duration-300;
   }
   
   .input-field {
-    @apply w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent;
+    @apply w-full px-3 py-2 border border-gray-300 dark:border-gray-600 bg-[color:var(--card)] text-[color:var(--text)] rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-colors duration-300;
   }
   
   .priority-high {

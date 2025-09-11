@@ -21,10 +21,10 @@ public class TaskDto {
     private String description;
     
     @NotNull(message = "Priority is required")
-    private Task.Priority priority;
+    private String priority;
     
     @NotNull(message = "Status is required")
-    private Task.Status status;
+    private String status;
     
     @NotNull(message = "Deadline is required")
     private LocalDate deadline;
@@ -44,8 +44,8 @@ public class TaskDto {
     // Constructors
     public TaskDto() {}
     
-    public TaskDto(Long id, String title, String description, Task.Priority priority, 
-                   Task.Status status, LocalDate deadline, Integer progressPercentage, 
+    public TaskDto(Long id, String title, String description, String priority, 
+                   String status, LocalDate deadline, Integer progressPercentage, 
                    LocalDateTime reminderTime, LocalDateTime createdAt, LocalDateTime updatedAt, 
                    Long userId, List<SubtaskDto> subtasks) {
         this.id = id;
@@ -87,19 +87,19 @@ public class TaskDto {
         this.description = description;
     }
     
-    public Task.Priority getPriority() {
+    public String getPriority() {
         return priority;
     }
     
-    public void setPriority(Task.Priority priority) {
+    public void setPriority(String priority) {
         this.priority = priority;
     }
     
-    public Task.Status getStatus() {
+    public String getStatus() {
         return status;
     }
     
-    public void setStatus(Task.Status status) {
+    public void setStatus(String status) {
         this.status = status;
     }
     

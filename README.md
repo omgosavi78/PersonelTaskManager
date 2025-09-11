@@ -1,226 +1,130 @@
-# Personal Task Manager - Full Stack Application
+# Personal Task Manager
 
-A comprehensive task management application built with React frontend and Spring Boot backend, integrated with MySQL database.
+A full-stack personal task management application built with React frontend and Spring Boot backend, featuring MySQL database integration.
 
 ## 🚀 Features
 
 ### Frontend (React)
-- **Modern UI**: Clean, responsive design with Tailwind CSS
-- **Authentication**: User registration, login, and session management
-- **Task Management**: Create, edit, delete, and organize tasks
-- **Dashboard**: Visual analytics and task statistics
-- **Calendar View**: Monthly calendar with task integration
-- **Reminders**: Task reminder management
-- **User Isolation**: Each user sees only their own tasks
+- **Modern UI**: Clean, responsive design with dark/light theme support
+- **Task Management**: Create, read, update, delete tasks with full CRUD operations
+- **Task Filtering**: Filter by status, priority, deadline, and search functionality
+- **Dashboard**: Comprehensive analytics and task statistics
+- **Calendar Integration**: Visual task scheduling and deadline tracking
+- **Reminders**: Set and manage task reminders
+- **Authentication**: Secure user registration and login with JWT tokens
+- **Real-time Updates**: Dynamic task status updates and progress tracking
 
 ### Backend (Spring Boot)
-- **REST API**: Comprehensive RESTful API endpoints
+- **RESTful API**: Complete REST API with comprehensive endpoints
 - **JWT Authentication**: Secure token-based authentication
-- **MySQL Integration**: Persistent data storage with JPA/Hibernate
-- **User Management**: User registration and authentication
-- **Task CRUD**: Complete task management operations
-- **Security**: Spring Security with CORS configuration
+- **Database Integration**: MySQL database with JPA/Hibernate
+- **Task Management**: Full CRUD operations with advanced filtering
+- **Analytics**: Task statistics and performance metrics
+- **Search & Pagination**: Advanced search and pagination support
+- **CORS Configuration**: Properly configured for frontend integration
+- **Validation**: Comprehensive input validation and error handling
 
-## 🛠 Tech Stack
+## 🛠️ Technology Stack
 
 ### Frontend
-- **React 19.1.1** - UI framework
-- **Tailwind CSS** - Styling
-- **Lucide React** - Icons
-- **Recharts** - Data visualization
-- **Vite** - Build tool
+- **React 18** - Modern React with hooks
+- **Vite** - Fast build tool and dev server
+- **Tailwind CSS** - Utility-first CSS framework
+- **Lucide React** - Beautiful icons
+- **Context API** - State management
 
 ### Backend
-- **Java 17** - Programming language
-- **Spring Boot 3.2.0** - Framework
-- **Spring Security** - Authentication & authorization
-- **Spring Data JPA** - Data access
+- **Spring Boot 3.2** - Java framework
+- **Spring Security** - Authentication and authorization
+- **Spring Data JPA** - Database operations
 - **MySQL 8.0** - Database
 - **JWT** - Token-based authentication
 - **Maven** - Dependency management
 
 ## 📋 Prerequisites
 
-- **Node.js** (v16 or higher)
-- **Java 17** or higher
-- **Maven 3.6+**
-- **MySQL 8.0** or higher
+- **Java 17+** - For backend development
+- **Node.js 16+** - For frontend development
+- **MySQL 8.0+** - Database
+- **Maven 3.6+** - Backend build tool
+- **Git** - Version control
 
 ## 🚀 Quick Start
 
-### 1. Database Setup
-
-1. **Install MySQL** and start the service
-2. **Run the database setup script**:
-   ```bash
-   mysql -u root -p < backend/database-setup.sql
-   ```
-3. **Update database credentials** in `backend/src/main/resources/application.properties`:
-   ```properties
-   spring.datasource.username=your_username
-   spring.datasource.password=your_password
-   ```
-
-### 2. Backend Setup
-
-1. **Navigate to backend directory**:
-   ```bash
-   cd backend
-   ```
-
-2. **Install dependencies and run**:
-   ```bash
-   mvn clean install
-   mvn spring-boot:run
-   ```
-
-   The backend API will be available at `http://localhost:8080`
-
-### 3. Frontend Setup
-
-1. **Navigate to project root**:
-   ```bash
-   cd ..  # (if you're in backend directory)
-   ```
-
-2. **Install dependencies**:
-   ```bash
-   npm install
-   ```
-
-3. **Start development server**:
-   ```bash
-   npm run dev
-   ```
-
-   The frontend will be available at `http://localhost:5173` or `http://localhost:5174`
-
-## 🔧 Configuration
-
-### Backend Configuration
-
-Update `backend/src/main/resources/application.properties`:
-
-```properties
-# Database
-spring.datasource.url=jdbc:mysql://localhost:3306/taskmanager
-spring.datasource.username=root
-spring.datasource.password=your_password
-
-# JWT
-jwt.secret=mySecretKey
-jwt.expiration=86400000
-
-# CORS
-spring.web.cors.allowed-origins=http://localhost:3000,http://localhost:5173,http://localhost:5174
+### Option 1: Automated Setup (Recommended)
+```bash
+# Run the setup script
+setup-project.bat
 ```
 
-### Frontend Configuration
+### Option 2: Manual Setup
 
-Update `src/services/api.js` if needed:
-
-```javascript
-const API_BASE_URL = 'http://localhost:8080/api';
+#### 1. Clone the Repository
+```bash
+git clone <repository-url>
+cd PersonelTaskManager
 ```
 
-## 📊 Database Schema
+#### 2. Database Setup
+```bash
+# Start MySQL service
+# Run the database setup script
+mysql -u root -p < backend/database-setup.sql
+```
 
-### Users Table
-- `id` (Primary Key)
-- `name` (VARCHAR)
-- `email` (VARCHAR, Unique)
-- `password` (VARCHAR, Encrypted)
-- `avatar_url` (VARCHAR, Optional)
-- `created_at` (TIMESTAMP)
-- `updated_at` (TIMESTAMP)
+#### 3. Backend Setup
+```bash
+cd backend
+mvn clean install
+mvn spring-boot:run
+```
+Backend will start on `http://localhost:8080`
 
-### Tasks Table
-- `id` (Primary Key)
-- `title` (VARCHAR)
-- `description` (TEXT)
-- `priority` (ENUM: LOW, MEDIUM, HIGH)
-- `status` (ENUM: PENDING, IN_PROGRESS, COMPLETED)
-- `deadline` (DATE)
-- `progress_percentage` (INTEGER)
-- `reminder_time` (TIMESTAMP, Optional)
-- `user_id` (Foreign Key)
-- `created_at` (TIMESTAMP)
-- `updated_at` (TIMESTAMP)
+#### 4. Frontend Setup
+```bash
+# In a new terminal
+npm install
+npm run dev
+```
+Frontend will start on `http://localhost:5173`
 
-### Subtasks Table
-- `id` (Primary Key)
-- `title` (VARCHAR)
-- `is_completed` (BOOLEAN)
-- `task_id` (Foreign Key)
-- `created_at` (TIMESTAMP)
-- `updated_at` (TIMESTAMP)
+## 📖 API Documentation
 
-## 🔐 Authentication
+### Authentication Endpoints
+- `POST /api/auth/register` - Register new user
+- `POST /api/auth/login` - User login
 
-The application uses JWT-based authentication:
+### Task Endpoints
+- `GET /api/tasks` - Get all tasks
+- `GET /api/tasks/{id}` - Get task by ID
+- `POST /api/tasks` - Create new task
+- `PUT /api/tasks/{id}` - Update task
+- `DELETE /api/tasks/{id}` - Delete task
+- `PATCH /api/tasks/{id}/toggle` - Toggle task status
 
-1. **Register** a new user account
-2. **Login** with email and password
-3. **JWT token** is automatically stored and used for API requests
-4. **Logout** clears the token and user data
+### Filtering & Search
+- `GET /api/tasks/status/{status}` - Filter by status
+- `GET /api/tasks/priority/{priority}` - Filter by priority
+- `GET /api/tasks/deadline/{date}` - Filter by deadline
+- `GET /api/tasks/overdue` - Get overdue tasks
+- `GET /api/tasks/reminders` - Get upcoming reminders
+- `GET /api/tasks/search?query={query}` - Search tasks
 
-### Sample Users (for testing)
-- **Email**: `john@example.com` | **Password**: `password123`
-- **Email**: `jane@example.com` | **Password**: `password123`
-
-## 📱 Usage
-
-### 1. Authentication
-- Register a new account or login with existing credentials
-- The application will redirect to the dashboard after successful authentication
-
-### 2. Task Management
-- **Create Tasks**: Click "Add Task" to create new tasks
-- **Edit Tasks**: Click the edit button on any task card
-- **Delete Tasks**: Click the delete button to remove tasks
-- **Toggle Status**: Click the checkbox to mark tasks as complete/incomplete
-
-### 3. Dashboard
-- View task statistics and analytics
-- See productivity charts and performance scores
-- Monitor upcoming deadlines and in-progress tasks
-
-### 4. Calendar
-- View tasks in monthly calendar format
-- Click on dates to see tasks for that day
-- Create tasks directly from the calendar
-
-### 5. Reminders
-- View upcoming task reminders
-- See overdue tasks
-- Track completed reminders
+### Analytics
+- `GET /api/tasks/stats` - Get task statistics
+- `GET /api/tasks/page` - Paginated task list
 
 ## 🧪 Testing
 
-### Backend Testing
-```bash
-cd backend
-mvn test
+### Postman Collection
+Import the provided Postman collection for comprehensive API testing:
+- File: `backend/Personal-Task-Manager-API.postman_collection.json`
+- Guide: `backend/API-TESTING-GUIDE.md`
+
+### Test Credentials
 ```
-
-### Frontend Testing
-```bash
-npm run test
-```
-
-## 🚀 Production Deployment
-
-### Backend
-```bash
-cd backend
-mvn clean package
-java -jar target/personal-task-manager-1.0.0.jar
-```
-
-### Frontend
-```bash
-npm run build
-# Deploy the 'dist' folder to your web server
+Email: john@example.com
+Password: password123
 ```
 
 ## 📁 Project Structure
@@ -228,81 +132,96 @@ npm run build
 ```
 PersonelTaskManager/
 ├── backend/                 # Spring Boot backend
-│   ├── src/main/java/
-│   │   └── com/taskmanager/personal/
-│   │       ├── config/      # Configuration classes
-│   │       ├── controller/  # REST controllers
-│   │       ├── dto/         # Data Transfer Objects
-│   │       ├── entity/      # JPA entities
-│   │       ├── repository/  # Data access layer
-│   │       ├── security/    # Security components
-│   │       ├── service/     # Business logic
-│   │       └── util/        # Utility classes
-│   ├── src/main/resources/
-│   │   └── application.properties
-│   ├── database-setup.sql
-│   └── pom.xml
-├── src/                     # React frontend
-│   ├── components/          # React components
-│   ├── context/            # React context for state management
-│   ├── services/           # API service layer
-│   └── ...
-├── package.json
-└── README.md
+│   ├── src/main/java/      # Java source code
+│   ├── src/main/resources/ # Configuration files
+│   ├── database-setup.sql  # Database setup script
+│   ├── run-backend.bat     # Backend startup script
+│   └── pom.xml            # Maven configuration
+├── src/                    # React frontend
+│   ├── components/        # React components
+│   ├── context/          # Context providers
+│   ├── services/          # API services
+│   └── assets/           # Static assets
+├── public/               # Public assets
+├── setup-project.bat     # Project setup script
+└── README.md            # This file
 ```
 
-## 🔧 Troubleshooting
+## 🔧 Configuration
 
-### Common Issues
+### Backend Configuration
+Update `backend/src/main/resources/application.properties`:
 
-1. **Database Connection Error**
-   - Verify MySQL is running
-   - Check database credentials in application.properties
-   - Ensure database exists and is accessible
-
-2. **CORS Issues**
-   - Check allowed origins in SecurityConfig.java
-   - Verify frontend URL is included in CORS configuration
-
-3. **JWT Token Issues**
-   - Check JWT secret and expiration settings
-   - Verify token is being sent in Authorization header
-
-4. **Port Conflicts**
-   - Backend runs on port 8080 by default
-   - Frontend runs on port 5173/5174 by default
-   - Change ports in configuration if needed
-
-### Logs
-
-Enable debug logging:
 ```properties
-# Backend
-logging.level.com.taskmanager.personal=DEBUG
+# Database
+spring.datasource.url=jdbc:mysql://localhost:3306/taskmanager
+spring.datasource.username=your_username
+spring.datasource.password=your_password
 
-# Frontend
-# Check browser console for errors
+# JWT
+jwt.secret=your_secret_key
+jwt.expiration=86400000
+
+# CORS
+spring.web.cors.allowed-origins=http://localhost:3000,http://localhost:5173
 ```
+
+### Frontend Configuration
+Update `src/services/api.js` if needed:
+
+```javascript
+const API_BASE_URL = 'http://localhost:8080/api';
+```
+
+## 🚀 Deployment
+
+### Backend Deployment
+1. Build the JAR file: `mvn clean package`
+2. Deploy to your preferred platform (AWS, Heroku, etc.)
+3. Update database configuration for production
+
+### Frontend Deployment
+1. Build the project: `npm run build`
+2. Deploy the `dist` folder to your hosting service
+3. Update API base URL for production
 
 ## 🤝 Contributing
 
 1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test thoroughly
+2. Create a feature branch: `git checkout -b feature-name`
+3. Commit changes: `git commit -m 'Add feature'`
+4. Push to branch: `git push origin feature-name`
 5. Submit a pull request
 
-## 📄 License
+## 📝 License
 
-This project is licensed under the MIT License.
+This project is licensed under the MIT License - see the LICENSE file for details.
 
 ## 🆘 Support
 
 For support and questions:
-- Check the troubleshooting section
-- Review the logs for error messages
-- Ensure all prerequisites are installed correctly
+1. Check the API Testing Guide: `backend/API-TESTING-GUIDE.md`
+2. Review the Postman collection for API examples
+3. Check the troubleshooting section in the setup guide
+
+## 🎯 Roadmap
+
+- [ ] Email notifications for reminders
+- [ ] Task categories and tags
+- [ ] File attachments for tasks
+- [ ] Team collaboration features
+- [ ] Mobile app development
+- [ ] Advanced analytics and reporting
+- [ ] Integration with external calendars
+- [ ] Task templates and recurring tasks
+
+## 🙏 Acknowledgments
+
+- React team for the amazing framework
+- Spring Boot team for the robust backend framework
+- Tailwind CSS for the utility-first CSS framework
+- All open-source contributors
 
 ---
 
-**Happy Task Managing! 🎯**
+**Happy Task Managing! 🎉**

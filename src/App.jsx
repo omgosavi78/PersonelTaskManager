@@ -6,7 +6,6 @@ import Dashboard from './components/Dashboard/Dashboard';
 import Tasks from './components/Tasks/Tasks';
 import Calendar from './components/Calendar/Calendar';
 import Reminders from './components/Reminders/Reminders';
-import Settings from './components/Settings/Settings';
 import AuthWrapper from './components/Auth/AuthWrapper';
 import Notification from './components/UI/Notification';
 
@@ -24,8 +23,6 @@ const AppContent = () => {
         return <Calendar />;
       case 'reminders':
         return <Reminders />;
-      case 'settings':
-        return <Settings />;
       default:
         return <Dashboard />;
     }
@@ -39,17 +36,17 @@ const AppContent = () => {
   // Show main application if logged in
   return (
     <>
-      <div className="h-screen flex bg-gray-50">
+      <div className="h-screen flex bg-gray-50 dark:bg-gray-900 transition-colors">
         {/* Sidebar */}
         <Sidebar />
         
         {/* Main Content */}
-        <div className="flex-1 flex flex-col overflow-hidden">
+        <div className="flex-1 flex flex-col overflow-hidden bg-transparent">
           {/* Header */}
           <Header />
           
           {/* Page Content */}
-          <main className="flex-1 overflow-y-auto">
+          <main className="flex-1 overflow-y-auto transition-colors">
             {renderPage()}
           </main>
         </div>

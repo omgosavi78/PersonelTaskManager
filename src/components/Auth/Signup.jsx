@@ -78,7 +78,18 @@ const Signup = ({ onSwitchToLogin }) => {
     const result = await signup(formData.name, formData.email, formData.password);
     
     if (result.success) {
-      // Success message will be shown via context
+      // Clear form data
+      setFormData({
+        name: '',
+        email: '',
+        password: '',
+        confirmPassword: ''
+      });
+      
+      // Automatically switch to login page after successful signup
+      setTimeout(() => {
+        onSwitchToLogin();
+      }, 2000); // Wait 2 seconds to show success message
     }
   };
 
@@ -87,6 +98,17 @@ const Signup = ({ onSwitchToLogin }) => {
       <div className="max-w-md w-full space-y-8">
         {/* Header */}
         <div className="text-center">
+          {/* Back to Login Button */}
+          <div className="flex justify-start mb-4">
+            <button
+              onClick={onSwitchToLogin}
+              className="flex items-center text-gray-600 hover:text-gray-800 transition-colors duration-200"
+            >
+              <ArrowLeft className="h-4 w-4 mr-1" />
+              Back to Login
+            </button>
+          </div>
+          
           <div className="mx-auto h-12 w-12 bg-primary-600 rounded-full flex items-center justify-center">
             <User className="h-6 w-6 text-white" />
           </div>
